@@ -6333,6 +6333,7 @@ export type PieChartConfiguration = {
 
 export type PieChartData = {
   __typename?: 'PieChartData';
+  centerMetricRawValue?: Maybe<Scalars['String']['output']>;
   data: Array<PieChartDataItem>;
   formattedToRawLookup: Scalars['JSON']['output'];
   hasTooManyGroups: Scalars['Boolean']['output'];

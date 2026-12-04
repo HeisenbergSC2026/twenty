@@ -3263,6 +3263,7 @@ export interface PieChartConfiguration {
 }
 
 export interface PieChartData {
+    centerMetricRawValue?: Scalars['String']
     data: PieChartDataItem[]
     formattedToRawLookup: Scalars['JSON']
     hasTooManyGroups: Scalars['Boolean']
@@ -8389,6 +8390,7 @@ export interface PieChartConfigurationGenqlSelection{
 }
 
 export interface PieChartDataGenqlSelection{
+    centerMetricRawValue?: boolean | number
     data?: PieChartDataItemGenqlSelection
     formattedToRawLookup?: boolean | number
     hasTooManyGroups?: boolean | number

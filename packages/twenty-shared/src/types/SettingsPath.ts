@@ -66,6 +66,8 @@ export enum SettingsPath {
   ApplicationViewDetail = 'applications/:applicationId/views/:viewUniversalIdentifier',
   ApplicationPageLayoutDetail = 'applications/:applicationId/pageLayouts/:pageLayoutUniversalIdentifier',
   AvailableApplicationDetail = 'applications/available/:availableApplicationId',
+  // sc: seção "Configurações da casa" (fork SmartCompass)
+  CasaSection = 'casa/:settingsMenuItemUniversalIdentifier',
   ApplicationRegistrationDetail = 'developers/apps/:applicationRegistrationId',
   LogicFunctions = 'functions',
   NewLogicFunction = 'functions/new',

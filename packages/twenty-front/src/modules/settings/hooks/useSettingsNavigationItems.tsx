@@ -8,11 +8,14 @@ import { supportChatState } from '@/client-config/states/supportChatState';
 import { permissionFlagMapSelector } from '@/settings/roles/states/permissionFlagMapSelector';
 import { getDocumentationUrl } from '@/support/utils/getDocumentationUrl';
 import { useIsFeatureEnabled } from '@/workspace/hooks/useIsFeatureEnabled';
+import { CASA_SECTION_LABEL } from '@/smartcompass/constants/CasaSectionLabel';
+import { useCasaSettingsMenuItems } from '@/smartcompass/hooks/useCasaSettingsMenuItems';
 import { type NavigationDrawerItemModifier } from '@/ui/navigation/navigation-drawer/types/NavigationDrawerItemModifier';
 import { type NavigationDrawerItemIndentationLevel } from '@/ui/navigation/navigation-drawer/types/NavigationDrawerItemIndentationLevel';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { t } from '@lingui/core/macro';
 import { isNonEmptyString } from '@sniptt/guards';
+import { getSettingsPath } from 'twenty-shared/utils';
 import {
   IconAppWindow,
   IconApps,
@@ -33,6 +36,7 @@ import {
   IconSparkles,
   IconUserCircle,
   IconUsers,
+  useIcons,
 } from 'twenty-ui/icon';
 import {
   FeatureFlagKey,
@@ -48,6 +52,8 @@ export type SettingsNavigationSection = {
 export type SettingsNavigationItem = {
   label: string;
   path?: SettingsPath;
+  // sc: caminho já resolvido, para item cujo `path` tem parâmetro
+  href?: string;
   onClick?: () => void;
   Icon: IconComponent;
   indentationLevel?: NavigationDrawerItemIndentationLevel;
@@ -76,6 +82,9 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
   const isAppPreferencesEnabled = useIsFeatureEnabled(
     FeatureFlagKey.IS_APP_PREFERENCES_ENABLED,
   );
+  const { getIcon } = useIcons();
+  const { settingsMenuItems: casaSettingsMenuItems } =
+    useCasaSettingsMenuItems();
 
   return [
     {
@@ -187,6 +196,18 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
           isHidden: !permissionFlagMap[PermissionFlagType.WORKSPACE],
         },
       ],
+    },
+    {
+      label: CASA_SECTION_LABEL,
+      items: casaSettingsMenuItems.map((settingsMenuItem) => ({
+        label: settingsMenuItem.title,
+        href: getSettingsPath(SettingsPath.CasaSection, {
+          settingsMenuItemUniversalIdentifier:
+            settingsMenuItem.universalIdentifier,
+        }),
+        Icon: getIcon(settingsMenuItem.icon),
+        isHidden: !permissionFlagMap[PermissionFlagType.APPLICATIONS],
+      })),
     },
     {
       label: t`Other`,

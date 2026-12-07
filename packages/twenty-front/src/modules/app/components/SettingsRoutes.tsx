@@ -298,6 +298,14 @@ const SettingsApplications = lazy(() =>
   ),
 );
 
+const SettingsCasaSection = lazy(() =>
+  import('~/pages/settings/smartcompass/SettingsCasaSection').then(
+    (module) => ({
+      default: module.SettingsCasaSection,
+    }),
+  ),
+);
+
 const SettingsApplicationDetails = lazy(() =>
   import('~/pages/settings/applications/SettingsApplicationDetails').then(
     (module) => ({
@@ -1147,6 +1155,10 @@ const createSettingsRouteElements = ({
       <Route
         path={SettingsPath.ApplicationDetail}
         element={<SettingsApplicationDetails />}
+      />
+      <Route
+        path={SettingsPath.CasaSection}
+        element={<SettingsCasaSection />}
       />
       <Route
         path={SettingsPath.ApplicationConnectionDetail}

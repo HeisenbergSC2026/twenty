@@ -87,7 +87,9 @@ export const SettingsNavigationDrawerItems = () => {
 
   const getSelectedIndexForSubItems = (subItems: SettingsNavigationItem[]) => {
     return subItems.findIndex((subItem) => {
-      const href = subItem.path ? getSettingsPath(subItem.path) : '';
+      const href =
+        subItem.href ??
+        (subItem.path ? getSettingsPath(subItem.path) : '');
       const pathName = resolvePath(href).pathname;
 
       return matchPath(

@@ -16,14 +16,15 @@ export const SettingsNavigationDrawerItem = ({
   subItemState,
   hasActiveSubItem = false,
 }: SettingsNavigationDrawerItemProps) => {
-  const href = item.path ? getSettingsPath(item.path) : '';
+  const href =
+    item.href ?? (item.path ? getSettingsPath(item.path) : '');
   const pathName = useResolvedPath(href).pathname;
   const matchResult = useMatch({
     path: pathName,
     end: item.matchSubPages === false,
   });
 
-  const isActive = !!item.path && !!matchResult && !hasActiveSubItem;
+  const isActive = href !== '' && !!matchResult && !hasActiveSubItem;
 
   if (isDefined(item.isHidden) && item.isHidden) {
     return null;

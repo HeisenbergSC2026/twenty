@@ -19,7 +19,6 @@ permissions:
 
 env:
   APP_VERSION: '2.50.1'
-  IMAGE: ghcr.io/${{ github.repository_owner }}/twenty
 
 jobs:
   verificar:
@@ -49,10 +48,12 @@ jobs:
           TAG_MANUAL: ${{ inputs.tag }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "valor=${TAG_MANUAL}" >> "$GITHUB_OUTPUT"
+            tag="${TAG_MANUAL}"
           else
-            echo "valor=${GITHUB_REF_NAME#sc-}" >> "$GITHUB_OUTPUT"
+            tag="${GITHUB_REF_NAME#sc-}"
           fi
+          # o GHCR só aceita nome de repositório em minúsculas
+          echo "valor=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/twenty:${tag}" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
@@ -66,7 +67,7 @@ jobs:
           target: twenty
           platforms: linux/amd64
           build-args: APP_VERSION=${{ env.APP_VERSION }}
-          tags: ${{ env.IMAGE }}:${{ steps.tag.outputs.valor }}
+          tags: ${{ steps.tag.outputs.valor }}
           push: true
           cache-from: type=gha
           cache-to: type=gha,mode=max

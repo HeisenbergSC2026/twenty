@@ -28,11 +28,9 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - uses: ./.github/actions/yarn-install
-      - name: Build twenty-shared
-        run: npx nx build twenty-shared --skip-nx-cache
+      # `^build` do nx compila twenty-shared e twenty-ui antes do tsgo.
       - name: Typecheck twenty-front
-        working-directory: packages/twenty-front
-        run: npx tsgo -p tsconfig.json --noEmit
+        run: npx nx run twenty-front:typecheck --skip-nx-cache
       - name: Testes do menu de Settings
         run: >
           npx jest

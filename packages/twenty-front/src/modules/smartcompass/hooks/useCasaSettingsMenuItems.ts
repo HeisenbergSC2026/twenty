@@ -40,12 +40,10 @@ export const useCasaSettingsMenuItems = () => {
 
   const application = applicationData?.findOneApplication;
 
-  const settingsMenuItems = isDefined(application)
-    ? getSettingsMenuItemsForScope({
-        settingsMenuItems: application.settingsMenuItems,
-        scope: SettingsMenuItemScope.WORKSPACE,
-      })
-    : [];
+  const settingsMenuItems = getSettingsMenuItemsForScope({
+    settingsMenuItems: application?.settingsMenuItems ?? [],
+    scope: SettingsMenuItemScope.WORKSPACE,
+  });
 
   return {
     applicationId: application?.id ?? null,

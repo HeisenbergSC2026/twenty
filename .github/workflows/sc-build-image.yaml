@@ -1,0 +1,74 @@
+# sc: fork SmartCompass. Valida o diff do fork e publica a imagem no GHCR.
+# Manual (workflow_dispatch) ou por tag `sc-*`; os workflows do upstream ficam
+# desligados neste repositório (gh workflow disable).
+name: SC — build da imagem
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag da imagem (ex.: v2.50.1-sc.1)'
+        required: true
+  push:
+    tags:
+      - 'sc-*'
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  APP_VERSION: '2.50.1'
+  IMAGE: ghcr.io/${{ github.repository_owner }}/twenty
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: ./.github/actions/yarn-install
+      - name: Build twenty-shared
+        run: npx nx build twenty-shared --skip-nx-cache
+      - name: Typecheck twenty-front
+        working-directory: packages/twenty-front
+        run: npx tsgo -p tsconfig.json --noEmit
+      - name: Testes do menu de Settings
+        run: >
+          npx jest
+          packages/twenty-front/src/modules/settings/hooks/__tests__/useSettingsNavigationItems.test.tsx
+          --config=packages/twenty-front/jest.config.mjs
+
+  imagem:
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Tag da imagem
+        id: tag
+        env:
+          TAG_MANUAL: ${{ inputs.tag }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "valor=${TAG_MANUAL}" >> "$GITHUB_OUTPUT"
+          else
+            echo "valor=${GITHUB_REF_NAME#sc-}" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: packages/twenty-docker/twenty/Dockerfile
+          target: twenty
+          platforms: linux/amd64
+          build-args: APP_VERSION=${{ env.APP_VERSION }}
+          tags: ${{ env.IMAGE }}:${{ steps.tag.outputs.valor }}
+          push: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

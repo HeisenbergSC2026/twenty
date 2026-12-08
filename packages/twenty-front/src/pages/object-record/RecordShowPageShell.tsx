@@ -19,6 +19,7 @@ import { useWorkspaceSurface } from '@/ui/layout/hooks/useWorkspaceSurface';
 import { useWorkspaceSurfaceScopedComponentInstanceId } from '@/ui/layout/hooks/useWorkspaceSurfaceScopedComponentInstanceId';
 import { PageCardLayout } from '@/ui/layout/page/components/PageCardLayout';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
+import { ScOpenCaseChatEffect } from '@/sc/components/ScOpenCaseChatEffect'; // sc:
 import { RecordShowPageHeader } from '~/pages/object-record/RecordShowPageHeader';
 import { RecordShowPageTitle } from '~/pages/object-record/RecordShowPageTitle';
 
@@ -82,6 +83,13 @@ export const RecordShowPageShell = ({
         value={{ instanceId: recordShowComponentInstanceId }}
       >
         {resourceEffect}
+        {!isInSidePanel && (
+          // sc: chat de caso
+          <ScOpenCaseChatEffect
+            objectNameSingular={objectNameSingular}
+            objectRecordId={objectRecordId}
+          />
+        )}
         <RecordShowPageTitle
           objectNameSingular={objectNameSingular}
           objectRecordId={objectRecordId}

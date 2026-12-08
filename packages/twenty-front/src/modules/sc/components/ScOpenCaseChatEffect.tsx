@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 
+import { isScCaseChatEnabled } from '@/sc/utils/isScCaseChatEnabled';
 import { scCaseThreadTargetState } from '@/sc/states/scCaseThreadTargetState';
 import { useScCaseProcessTarget } from '@/sc/hooks/useScCaseProcessTarget';
 import { useSetAtomState } from '@/ui/utilities/state/jotai/hooks/useSetAtomState';
@@ -44,7 +45,7 @@ export const ScOpenCaseChatEffect = ({
     targetObjectNameSingular: target.objectNameSingular,
   });
   const openedTargetKeyRef = useRef<string | null>(null);
-  const isEnabled = window._env_?.REACT_APP_SC_CHAT_DE_CASO === 'true';
+  const isEnabled = isScCaseChatEnabled();
   const isCaseObject =
     SC_CASE_OBJECT_NAMES_SINGULAR.includes(objectNameSingular);
 

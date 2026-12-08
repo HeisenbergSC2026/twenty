@@ -16,6 +16,7 @@ import { AGENT_CHAT_STOP_EVENT_NAME } from '@/ai/constants/AgentChatStopEventNam
 import { useAgentChatModelId } from '@/ai/hooks/useAgentChatModelId';
 import { useAttachChatThreadToRecord } from '@/ai/hooks/useAttachChatThreadToRecord';
 import { useCanSendAgentChatMessage } from '@/ai/hooks/useCanSendAgentChatMessage';
+import { isScCaseChatEnabled } from '@/sc/utils/isScCaseChatEnabled';
 import { scCaseThreadTargetState } from '@/sc/states/scCaseThreadTargetState';
 import { useGetBrowsingContext } from '@/ai/hooks/useGetBrowsingContext';
 import { useOptimisticallyRestoreOnSend } from '@/ai/hooks/useOptimisticallyRestoreOnSend';
@@ -254,7 +255,7 @@ export const useAgentChat = () => {
       // que o reuso procura ao reabrir. O alvo é resolvido pelo ScOpenCaseChatEffect.
       const scCaseTarget = store.get(scCaseThreadTargetState.atom);
       if (
-        window._env_?.REACT_APP_SC_CHAT_DE_CASO === 'true' &&
+        isScCaseChatEnabled() &&
         browsingContext?.type === 'recordPage' &&
         scCaseTarget?.openedRecordId === browsingContext.recordId
       ) {

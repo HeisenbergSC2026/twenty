@@ -40,7 +40,12 @@ export const ScOpenCaseChatEffect = ({
     SC_CASE_OBJECT_NAMES_SINGULAR.includes(objectNameSingular);
 
   useEffect(() => {
-    if (!isEnabled || !isCaseObject || loading) {
+    if (
+      !isEnabled ||
+      !isCaseObject ||
+      loading ||
+      !isDefined(currentWorkspaceMember)
+    ) {
       return;
     }
 
@@ -54,9 +59,7 @@ export const ScOpenCaseChatEffect = ({
     // `threads` já vem ordenada por última atividade. Sem uma, abre conversa nova.
     // Limite: o vínculo é por registro (processo, prazo, pedido, peça ou tarefa), não pelo processo-pai.
     const ownThread = threads.find(
-      (thread) =>
-        !isDefined(currentWorkspaceMember) ||
-        thread.workspaceMemberId === currentWorkspaceMember.id,
+      (thread) => thread.workspaceMemberId === currentWorkspaceMember.id,
     );
 
     if (isDefined(ownThread)) {
@@ -66,7 +69,14 @@ export const ScOpenCaseChatEffect = ({
 
     openAskAiPage({ resetNavigationStack: false });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isEnabled, isCaseObject, objectRecordId, loading, threads]);
+  }, [
+    isEnabled,
+    isCaseObject,
+    objectRecordId,
+    loading,
+    threads,
+    currentWorkspaceMember,
+  ]);
 
   return null;
 };

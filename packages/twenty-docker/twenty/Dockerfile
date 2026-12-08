@@ -82,6 +82,9 @@ COPY ./packages/twenty-sdk /app/packages/twenty-sdk
 COPY ./packages/twenty-client-sdk /app/packages/twenty-client-sdk
 RUN npx nx run twenty-front:lingui:extract && \
     npx nx run twenty-front:lingui:compile
+# sc: chat de caso (spec 062) — a flag vale em tempo de build (o window._env_ do servidor 2.50.1 sai vazio).
+ARG REACT_APP_SC_CHAT_DE_CASO=true
+ENV REACT_APP_SC_CHAT_DE_CASO=$REACT_APP_SC_CHAT_DE_CASO
 # To skip the memory-intensive frontend build, pre-build on the host:
 #   npx nx build twenty-front
 # The check below will use packages/twenty-front/build/ if it already exists.

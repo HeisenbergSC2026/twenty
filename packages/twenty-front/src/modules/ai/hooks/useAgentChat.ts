@@ -248,6 +248,18 @@ export const useAgentChat = () => {
       ).forEach((conversationTarget) => {
         void attachChatThreadToRecord({ threadId, ...conversationTarget });
       });
+      // sc: chat de caso (spec 062, T7) — vincula a conversa ao registro aberto na tela,
+      // não só às @menções; é o vínculo que o reuso por registro procura ao reabrir.
+      if (
+        window._env_?.REACT_APP_SC_CHAT_DE_CASO === 'true' &&
+        browsingContext?.type === 'recordPage'
+      ) {
+        void attachChatThreadToRecord({
+          threadId,
+          objectNameSingular: browsingContext.objectNameSingular,
+          recordId: browsingContext.recordId,
+        });
+      }
       warnAboutParticipantMentionsNotAdded({
         participantMentions,
         addedWorkspaceMemberIds:

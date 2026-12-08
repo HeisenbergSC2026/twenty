@@ -3,6 +3,9 @@
 import { useEffect, useRef } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 
+import { scCaseThreadTargetState } from '@/sc/states/scCaseThreadTargetState';
+import { useScCaseProcessTarget } from '@/sc/hooks/useScCaseProcessTarget';
+import { useSetAtomState } from '@/ui/utilities/state/jotai/hooks/useSetAtomState';
 import { useChatThreadsForRecord } from '@/ai/hooks/useChatThreadsForRecord';
 import { useOpenAskAiThread } from '@/ai/hooks/useOpenAskAiThread';
 import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
@@ -30,11 +33,17 @@ export const ScOpenCaseChatEffect = ({
   const { openAskAiPage } = useOpenAskAiPageInSidePanel();
   const { openAskAiThread } = useOpenAskAiThread();
   const currentWorkspaceMember = useAtomStateValue(currentWorkspaceMemberState);
-  const { threads, loading } = useChatThreadsForRecord({
-    id: objectRecordId,
-    targetObjectNameSingular: objectNameSingular,
+  const setCaseThreadTarget = useSetAtomState(scCaseThreadTargetState);
+  // sc: o vínculo e o reuso são do PROCESSO-pai (spec 062, T7), não do registro aberto.
+  const { target, isLoading: isTargetLoading } = useScCaseProcessTarget({
+    objectNameSingular,
+    objectRecordId,
   });
-  const openedForRecordIdRef = useRef<string | null>(null);
+  const { threads, loading } = useChatThreadsForRecord({
+    id: target.recordId,
+    targetObjectNameSingular: target.objectNameSingular,
+  });
+  const openedTargetKeyRef = useRef<string | null>(null);
   const isEnabled = window._env_?.REACT_APP_SC_CHAT_DE_CASO === 'true';
   const isCaseObject =
     SC_CASE_OBJECT_NAMES_SINGULAR.includes(objectNameSingular);
@@ -44,20 +53,29 @@ export const ScOpenCaseChatEffect = ({
       !isEnabled ||
       !isCaseObject ||
       loading ||
+      isTargetLoading ||
       !isDefined(currentWorkspaceMember)
     ) {
       return;
     }
 
-    // sc: uma vez por registro aberto; o painel já aberto não é fechado nem reiniciado.
-    if (openedForRecordIdRef.current === objectRecordId) {
+    // sc: quem envia a primeira mensagem vincula a conversa a este alvo (lido em useAgentChat).
+    setCaseThreadTarget({
+      openedRecordId: objectRecordId,
+      targetObjectNameSingular: target.objectNameSingular,
+      targetRecordId: target.recordId,
+    });
+
+    // sc: uma vez por processo aberto; abrir o prazo do mesmo processo não reinicia o painel.
+    const targetKey = `${target.objectNameSingular}:${target.recordId}`;
+    if (openedTargetKeyRef.current === targetKey) {
       return;
     }
-    openedForRecordIdRef.current = objectRecordId;
+    openedTargetKeyRef.current = targetKey;
 
-    // sc: reuso (spec 062, T7) — a conversa MAIS RECENTE desta pessoa neste registro;
+    // sc: reuso (spec 062, T7) — a conversa MAIS RECENTE desta pessoa neste processo;
     // `threads` já vem ordenada por última atividade. Sem uma, abre conversa nova.
-    // Limite: o vínculo é por registro (processo, prazo, pedido, peça ou tarefa), não pelo processo-pai.
+    // Limite: tarefa não tem campo de processo e fica no próprio registro.
     const ownThread = threads.find(
       (thread) => thread.workspaceMemberId === currentWorkspaceMember.id,
     );
@@ -74,6 +92,9 @@ export const ScOpenCaseChatEffect = ({
     isCaseObject,
     objectRecordId,
     loading,
+    isTargetLoading,
+    target.objectNameSingular,
+    target.recordId,
     threads,
     currentWorkspaceMember,
   ]);

@@ -16,6 +16,7 @@ import { AGENT_CHAT_STOP_EVENT_NAME } from '@/ai/constants/AgentChatStopEventNam
 import { useAgentChatModelId } from '@/ai/hooks/useAgentChatModelId';
 import { useAttachChatThreadToRecord } from '@/ai/hooks/useAttachChatThreadToRecord';
 import { useCanSendAgentChatMessage } from '@/ai/hooks/useCanSendAgentChatMessage';
+import { scCaseThreadTargetState } from '@/sc/states/scCaseThreadTargetState';
 import { useGetBrowsingContext } from '@/ai/hooks/useGetBrowsingContext';
 import { useOptimisticallyRestoreOnSend } from '@/ai/hooks/useOptimisticallyRestoreOnSend';
 import { useProjectAiChatThreadToUrl } from '@/ai/hooks/useProjectAiChatThreadToUrl';
@@ -248,16 +249,19 @@ export const useAgentChat = () => {
       ).forEach((conversationTarget) => {
         void attachChatThreadToRecord({ threadId, ...conversationTarget });
       });
-      // sc: chat de caso (spec 062, T7) — vincula a conversa ao registro aberto na tela,
-      // não só às @menções; é o vínculo que o reuso por registro procura ao reabrir.
+      // sc: chat de caso (spec 062, T7) — vincula a conversa ao PROCESSO do registro aberto na tela
+      // (ou ao próprio registro, se o processo não foi achado), não só às @menções; é o vínculo
+      // que o reuso procura ao reabrir. O alvo é resolvido pelo ScOpenCaseChatEffect.
+      const scCaseTarget = store.get(scCaseThreadTargetState.atom);
       if (
         window._env_?.REACT_APP_SC_CHAT_DE_CASO === 'true' &&
-        browsingContext?.type === 'recordPage'
+        browsingContext?.type === 'recordPage' &&
+        scCaseTarget?.openedRecordId === browsingContext.recordId
       ) {
         void attachChatThreadToRecord({
           threadId,
-          objectNameSingular: browsingContext.objectNameSingular,
-          recordId: browsingContext.recordId,
+          objectNameSingular: scCaseTarget.targetObjectNameSingular,
+          recordId: scCaseTarget.targetRecordId,
         });
       }
       warnAboutParticipantMentionsNotAdded({

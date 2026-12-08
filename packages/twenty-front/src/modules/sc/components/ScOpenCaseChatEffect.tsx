@@ -11,7 +11,7 @@ import { useChatThreadsForRecord } from '@/ai/hooks/useChatThreadsForRecord';
 import { useOpenAskAiThread } from '@/ai/hooks/useOpenAskAiThread';
 import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { useOpenAskAiPageInSidePanel } from '@/side-panel/hooks/useOpenAskAiPageInSidePanel';
+import { useSwitchToNewAiChat } from '@/ai/hooks/useSwitchToNewAiChat';
 
 // sc: os cinco tipos do chat de caso; `task` é o objeto padrão do Twenty.
 const SC_CASE_OBJECT_NAMES_SINGULAR = [
@@ -31,7 +31,7 @@ export const ScOpenCaseChatEffect = ({
   objectNameSingular,
   objectRecordId,
 }: ScOpenCaseChatEffectProps) => {
-  const { openAskAiPage } = useOpenAskAiPageInSidePanel();
+  const { switchToNewChat } = useSwitchToNewAiChat();
   const { openAskAiThread } = useOpenAskAiThread();
   const currentWorkspaceMember = useAtomStateValue(currentWorkspaceMemberState);
   const setCaseThreadTarget = useSetAtomState(scCaseThreadTargetState);
@@ -86,7 +86,8 @@ export const ScOpenCaseChatEffect = ({
       return;
     }
 
-    openAskAiPage({ resetNavigationStack: false });
+    // sc: sem conversa própria neste processo → chat NOVO (não a última conversa aberta).
+    switchToNewChat();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     isEnabled,

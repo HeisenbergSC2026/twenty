@@ -1,10 +1,10 @@
 // sc: chat de caso (spec 062) — balão "Ask AI" na linha de abas do registro de caso.
-// Mesmo botão (CommandMenuButton, só ícone) e mesmo comando do balão nativo: abre o painel lateral
+// Mesmo botão (CommandMenuButton, só ícone), mesmo ícone (IconMessageCirclePlus) e mesmo comando do balão nativo: abre o painel lateral
 // "Ask AI". A conversa do caso já foi escolhida por `ScOpenCaseChatEffect` ao entrar no registro.
 // Atrás da mesma flag do chat de caso; desligada, não renderiza nada.
 import { t } from '@lingui/core/macro';
 import { isDefined } from 'twenty-shared/utils';
-import { IconSparkles } from 'twenty-ui/icon';
+import { IconMessageCirclePlus } from 'twenty-ui/icon';
 
 import { CommandMenuButton } from '@/command-menu/components/CommandMenuButton';
 import { SC_CASE_OBJECT_NAMES_SINGULAR } from '@/sc/components/ScOpenCaseChatEffect';
@@ -33,7 +33,7 @@ export const ScAskAiTabButton = () => {
       command={{
         key: 'sc-ask-ai-tab-button',
         label: t`Ask AI`,
-        Icon: IconSparkles,
+        Icon: IconMessageCirclePlus,
       }}
       onClick={() => openAskAiPage()}
     />

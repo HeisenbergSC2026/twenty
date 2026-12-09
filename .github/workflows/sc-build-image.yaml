@@ -30,10 +30,11 @@ jobs:
       # `^build` do nx compila twenty-shared e twenty-ui antes do tsgo.
       - name: Typecheck twenty-front
         run: npx nx run twenty-front:typecheck --skip-nx-cache
-      - name: Testes do menu de Settings
+      - name: Testes do menu de Settings e do chat principal
         run: >
           npx jest
           packages/twenty-front/src/modules/settings/hooks/__tests__/useSettingsNavigationItems.test.tsx
+          packages/twenty-front/src/modules/sc/utils/__tests__/pickScGeneralThread.test.ts
           --config=packages/twenty-front/jest.config.mjs
 
   imagem:

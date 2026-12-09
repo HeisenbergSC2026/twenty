@@ -3,8 +3,9 @@ import { useMemo } from 'react';
 import { CoreObjectNameSingular } from 'twenty-shared/types';
 
 import { useFindManyRecords } from '@/object-record/hooks/useFindManyRecords';
+import { type ObjectRecord } from '@/object-record/types/ObjectRecord';
 
-type ScThreadTargetRecord = { id: string; threadId: string };
+type ScThreadTargetRecord = ObjectRecord & { threadId: string };
 
 // Teto da página: mais ligações que isto e uma conversa antiga de registro pode parecer geral.
 const SC_LINKED_THREADS_PAGE_SIZE = 200;

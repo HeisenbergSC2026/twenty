@@ -7,6 +7,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { IconPlus, useIcons } from 'twenty-ui/icon';
 import { Dropdown, TabButton } from 'twenty-ui/components/navigation';
 
+import { ScAskAiTabButton } from '@/sc/components/ScAskAiTabButton'; // sc:
 import { isPageLayoutTabDraggingComponentState } from '@/page-layout/states/isPageLayoutTabDraggingComponentState';
 import { useCloseDropdown } from '@/ui/layout/dropdown/hooks/useCloseDropdown';
 import { useOpenDropdown } from '@/ui/layout/dropdown/hooks/useOpenDropdown';
@@ -105,6 +106,14 @@ const StyledAddButton = styled.div`
   display: flex;
   height: var(${TAB_LIST_ROW_HEIGHT_CSS_VARIABLE}, ${TAB_LIST_HEIGHT});
   margin-left: ${TAB_LIST_GAP}px;
+`;
+
+// sc: empurra o balão Ask AI para o fim da linha de abas.
+const StyledScAskAiTabButton = styled.div`
+  align-items: center;
+  display: flex;
+  height: var(${TAB_LIST_ROW_HEIGHT_CSS_VARIABLE}, ${TAB_LIST_HEIGHT});
+  margin-left: auto;
 `;
 
 type PageLayoutTabListProps = Omit<TabListProps, 'tabs'> & {
@@ -497,6 +506,10 @@ export const PageLayoutTabList = ({
               </DropdownRoot>
             </StyledAddButton>
           )}
+          {/* sc: balão Ask AI na linha de abas (spec 062); só em registro de caso, atrás de flag */}
+          <StyledScAskAiTabButton>
+            <ScAskAiTabButton />
+          </StyledScAskAiTabButton>
         </StyledContainer>
       </StyledNodeDimension>
     </TabListComponentInstanceContext.Provider>

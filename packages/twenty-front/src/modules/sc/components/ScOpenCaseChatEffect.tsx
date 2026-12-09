@@ -14,7 +14,7 @@ import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomState
 import { useSwitchToNewAiChat } from '@/ai/hooks/useSwitchToNewAiChat';
 
 // sc: os cinco tipos do chat de caso; `task` é o objeto padrão do Twenty.
-const SC_CASE_OBJECT_NAMES_SINGULAR = [
+export const SC_CASE_OBJECT_NAMES_SINGULAR = [
   'processo',
   'prazo',
   'pedido',

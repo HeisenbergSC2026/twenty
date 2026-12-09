@@ -13,6 +13,7 @@ export const useScLinkedChatThreadIds = ({ skip }: { skip: boolean }) => {
   const { records, loading } = useFindManyRecords<ScThreadTargetRecord>({
     objectNameSingular: CoreObjectNameSingular.AgentChatThreadTarget,
     recordGqlFields: { id: true, threadId: true },
+    orderBy: [{ createdAt: 'DescNullsLast' }],
     limit: SC_LINKED_THREADS_PAGE_SIZE,
     skip,
   });

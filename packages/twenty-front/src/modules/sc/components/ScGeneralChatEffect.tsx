@@ -10,7 +10,7 @@ import { useSelectAiChatThread } from '@/ai/hooks/useSelectAiChatThread';
 import { useSwitchToNewAiChat } from '@/ai/hooks/useSwitchToNewAiChat';
 import { currentAiChatThreadState } from '@/ai/states/currentAiChatThreadState';
 import { hasInitializedAgentChatThreadsState } from '@/ai/states/hasInitializedAgentChatThreadsState';
-import { agentChatVisibleThreadsSelector } from '@/ai/states/selectors/agentChatVisibleThreadsSelector';
+import { agentChatRecentThreadsSelector } from '@/ai/states/selectors/agentChatRecentThreadsSelector';
 import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
 import { useScLinkedChatThreadIds } from '@/sc/hooks/useScLinkedChatThreadIds';
 import { isScCaseChatEnabled } from '@/sc/utils/isScCaseChatEnabled';
@@ -22,7 +22,8 @@ export const ScGeneralChatEffect = () => {
   const isEnabled = isScCaseChatEnabled();
   const currentAiChatThread = useAtomStateValue(currentAiChatThreadState);
   const hasInitialized = useAtomStateValue(hasInitializedAgentChatThreadsState);
-  const visibleThreads = useAtomStateValue(agentChatVisibleThreadsSelector);
+  // Todas as conversas recentes, sem o filtro de status da caixa de entrada (que escondia a geral).
+  const recentThreads = useAtomStateValue(agentChatRecentThreadsSelector);
   const currentWorkspaceMember = useAtomStateValue(currentWorkspaceMemberState);
   const { linkedThreadIds, loading } = useScLinkedChatThreadIds({
     skip: !isEnabled,
@@ -49,13 +50,14 @@ export const ScGeneralChatEffect = () => {
     // sc: uma vez por abertura da página; depois disso a pessoa escolhe a conversa que quiser.
     handledRef.current = true;
 
-    // Já é uma conversa geral (ou um chat novo): fica.
+    // Já é uma conversa geral (ou um chat novo): fica. Se a leitura das ligações falhou, o conjunto
+    // vem vazio e a conversa atual também fica (falha aberta, sem trocar nada).
     if (!linkedThreadIds.has(currentAiChatThread)) {
       return;
     }
 
     const general = pickScGeneralThread({
-      threads: visibleThreads,
+      threads: recentThreads,
       linkedThreadIds,
       workspaceMemberId: currentWorkspaceMember.id,
     });
@@ -75,7 +77,7 @@ export const ScGeneralChatEffect = () => {
     currentAiChatThread,
     currentWorkspaceMember,
     linkedThreadIds,
-    visibleThreads,
+    recentThreads,
   ]);
 
   return null;

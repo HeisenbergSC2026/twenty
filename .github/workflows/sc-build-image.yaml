@@ -35,6 +35,7 @@ jobs:
           npx jest
           packages/twenty-front/src/modules/settings/hooks/__tests__/useSettingsNavigationItems.test.tsx
           packages/twenty-front/src/modules/sc/utils/__tests__/pickScGeneralThread.test.ts
+          packages/twenty-front/src/modules/sc/scheduled-tasks/utils/__tests__
           --config=packages/twenty-front/jest.config.mjs
 
   imagem:

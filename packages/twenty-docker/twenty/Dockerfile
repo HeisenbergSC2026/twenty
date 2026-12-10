@@ -85,6 +85,9 @@ RUN npx nx run twenty-front:lingui:extract && \
 # sc: chat de caso (spec 062) — a flag vale em tempo de build (o window._env_ do servidor 2.50.1 sai vazio).
 ARG REACT_APP_SC_CHAT_DE_CASO=true
 ENV REACT_APP_SC_CHAT_DE_CASO=$REACT_APP_SC_CHAT_DE_CASO
+# sc: página Configurações → Tarefas agendadas (lembretes da Íris e rotinas dos agentes) — flag de build.
+ARG REACT_APP_SC_TAREFAS_AGENDADAS=true
+ENV REACT_APP_SC_TAREFAS_AGENDADAS=$REACT_APP_SC_TAREFAS_AGENDADAS
 # To skip the memory-intensive frontend build, pre-build on the host:
 #   npx nx build twenty-front
 # The check below will use packages/twenty-front/build/ if it already exists.

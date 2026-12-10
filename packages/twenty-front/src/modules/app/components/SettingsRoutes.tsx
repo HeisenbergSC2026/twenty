@@ -298,6 +298,14 @@ const SettingsApplications = lazy(() =>
   ),
 );
 
+const SettingsScheduledTasks = lazy(() =>
+  import('~/pages/settings/smartcompass/SettingsScheduledTasks').then(
+    (module) => ({
+      default: module.SettingsScheduledTasks,
+    }),
+  ),
+);
+
 const SettingsCasaSection = lazy(() =>
   import('~/pages/settings/smartcompass/SettingsCasaSection').then(
     (module) => ({
@@ -1159,6 +1167,10 @@ const createSettingsRouteElements = ({
       <Route
         path={SettingsPath.CasaSection}
         element={<SettingsCasaSection />}
+      />
+      <Route
+        path={SettingsPath.ScheduledTasks}
+        element={<SettingsScheduledTasks />}
       />
       <Route
         path={SettingsPath.ApplicationConnectionDetail}

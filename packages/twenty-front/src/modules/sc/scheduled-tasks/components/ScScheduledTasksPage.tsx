@@ -1,10 +1,13 @@
 import { styled } from '@linaria/react';
+import { useState } from 'react';
 import { Switch } from 'twenty-ui/primitives/input';
 import { IconClock } from 'twenty-ui/icon';
 import { themeCssVariables } from 'twenty-ui/theme';
 
 import { SC_AGENT_ROUTINES } from '@/sc/scheduled-tasks/constants/scAgentRoutines';
 import { useScReminders } from '@/sc/scheduled-tasks/hooks/useScReminders';
+import { limitScItems } from '@/sc/scheduled-tasks/utils/limitScItems';
+import { SC_VISIBLE_ITEMS_LIMIT } from '@/sc/scheduled-tasks/utils/limitScItems';
 import { describeScReminderSchedule } from '@/sc/scheduled-tasks/utils/describeScReminderSchedule';
 
 const StyledSection = styled.section`
@@ -62,6 +65,21 @@ const StyledSchedule = styled.span`
   font-size: ${themeCssVariables.font.size.sm};
 `;
 
+const StyledMoreButton = styled.button`
+  background: none;
+  border: none;
+  color: ${themeCssVariables.font.color.secondary};
+  cursor: pointer;
+  min-height: 44px;
+  padding: ${themeCssVariables.spacing[2]} ${themeCssVariables.spacing[4]};
+  text-align: left;
+
+  &:focus-visible {
+    outline: 2px solid ${themeCssVariables.color.blue};
+    outline-offset: -2px;
+  }
+`;
+
 const StyledMessage = styled.div<{ isError?: boolean }>`
   color: ${({ isError }) =>
     isError
@@ -74,6 +92,7 @@ const StyledMessage = styled.div<{ isError?: boolean }>`
 export const ScScheduledTasksPage = () => {
   const { reminders, loading, loadError, toggleError, pendingId, setActive } =
     useScReminders();
+  const [expanded, setExpanded] = useState(false);
 
   return (
     <>
@@ -92,7 +111,7 @@ export const ScScheduledTasksPage = () => {
               Nenhum lembrete agendado pela Íris até agora.
             </StyledMessage>
           ) : (
-            reminders.map((reminder) => (
+            limitScItems(reminders, expanded).map((reminder) => (
               <StyledRow key={reminder.id}>
                 <IconClock size={16} />
                 <StyledText>
@@ -123,6 +142,14 @@ export const ScScheduledTasksPage = () => {
                 />
               </StyledRow>
             ))
+          )}
+          {reminders.length > SC_VISIBLE_ITEMS_LIMIT && (
+            <StyledMoreButton
+              type="button"
+              onClick={() => setExpanded((value) => !value)}
+            >
+              {expanded ? 'Mostrar menos' : 'Mostrar mais'}
+            </StyledMoreButton>
           )}
           {toggleError !== null && (
             <StyledMessage isError>{toggleError}</StyledMessage>

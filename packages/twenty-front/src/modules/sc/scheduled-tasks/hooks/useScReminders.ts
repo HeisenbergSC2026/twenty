@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { useDeleteOneRecord } from '@/object-record/hooks/useDeleteOneRecord';
 import { useFindManyRecords } from '@/object-record/hooks/useFindManyRecords';
 import { useRestoreManyRecords } from '@/object-record/hooks/useRestoreManyRecords';
+import { isScForbiddenError } from '@/sc/scheduled-tasks/utils/isScForbiddenError';
 import { sortScReminders } from '@/sc/scheduled-tasks/utils/sortScReminders';
 import { toScReminder } from '@/sc/scheduled-tasks/utils/toScReminder';
 
@@ -55,12 +56,7 @@ export const useScReminders = () => {
     [deleteOneRecord, restoreManyRecords, pendingId],
   );
 
-  // sc: a recusa de permissão se reconhece pelo CÓDIGO do erro, nunca pelo texto da mensagem.
-  const isForbidden = (error?.graphQLErrors ?? []).some(
-    (graphQLError) =>
-      graphQLError.extensions?.code === 'FORBIDDEN' ||
-      graphQLError.extensions?.subCode === 'PERMISSION_DENIED',
-  );
+  const isForbidden = isScForbiddenError(error);
 
   return {
     reminders,

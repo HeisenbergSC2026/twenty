@@ -10,10 +10,10 @@ export type ScAgentRoutine = {
 
 export const SC_AGENT_ROUTINES: ScAgentRoutine[] = [
   {
-    id: 'monitor-prazos',
-    name: 'Monitor de prazos',
-    description: 'Busca publicações no DJEN e calcula os prazos',
-    time: '05:00',
+    id: 'baixa-autos',
+    name: 'Download dos autos',
+    description: 'Baixa os autos da fila por prazo',
+    time: '23:00',
   },
   {
     id: 'revisa-prazos',
@@ -28,9 +28,9 @@ export const SC_AGENT_ROUTINES: ScAgentRoutine[] = [
     time: '03:00',
   },
   {
-    id: 'baixa-autos',
-    name: 'Download dos autos',
-    description: 'Baixa os autos da fila por prazo',
-    time: '23:00',
+    id: 'monitor-prazos',
+    name: 'Monitor de prazos',
+    description: 'Busca publicações no DJEN e calcula os prazos',
+    time: '05:00',
   },
 ];

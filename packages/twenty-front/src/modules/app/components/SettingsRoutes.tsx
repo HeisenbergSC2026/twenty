@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { isScScheduledTasksEnabled } from '@/sc/scheduled-tasks/utils/isScScheduledTasksEnabled';
 import {
   createRoutesFromElements,
   Navigate,
@@ -1168,10 +1169,13 @@ const createSettingsRouteElements = ({
         path={SettingsPath.CasaSection}
         element={<SettingsCasaSection />}
       />
-      <Route
-        path={SettingsPath.ScheduledTasks}
-        element={<SettingsScheduledTasks />}
-      />
+      {/* sc: atrás da flag de build; sem ela a URL não abre a página */}
+      {isScScheduledTasksEnabled() && (
+        <Route
+          path={SettingsPath.ScheduledTasks}
+          element={<SettingsScheduledTasks />}
+        />
+      )}
       <Route
         path={SettingsPath.ApplicationConnectionDetail}
         element={<SettingsApplicationConnectionDetail />}

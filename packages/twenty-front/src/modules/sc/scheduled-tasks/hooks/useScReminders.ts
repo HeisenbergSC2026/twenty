@@ -11,10 +11,10 @@ const OBJECT_NAME_SINGULAR = 'lembrete';
 // sc: lembretes que a Íris agendou. Sem atualização otimista de propósito: se a escrita falha, a lista
 // continua como o servidor a devolveu e o erro aparece na tela.
 export const useScReminders = () => {
-  const [toggleError, setToggleError] = useState<string | null>(null);
+  const [failedId, setFailedId] = useState<string | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
 
-  const { records, loading, error } = useFindManyRecords({
+  const { records, loading, error, refetch } = useFindManyRecords({
     objectNameSingular: OBJECT_NAME_SINGULAR,
     withSoftDeleted: true,
     limit: 200,
@@ -34,7 +34,10 @@ export const useScReminders = () => {
 
   const setActive = useCallback(
     async (id: string, active: boolean) => {
-      setToggleError(null);
+      if (pendingId !== null) {
+        return;
+      }
+      setFailedId(null);
       setPendingId(id);
 
       try {
@@ -44,21 +47,28 @@ export const useScReminders = () => {
           await deleteOneRecord(id);
         }
       } catch {
-        setToggleError(
-          'Não foi possível alterar o lembrete. Nada foi mudado; tente de novo.',
-        );
+        setFailedId(id);
       } finally {
         setPendingId(null);
       }
     },
-    [deleteOneRecord, restoreManyRecords],
+    [deleteOneRecord, restoreManyRecords, pendingId],
+  );
+
+  // sc: a recusa de permissão se reconhece pelo CÓDIGO do erro, nunca pelo texto da mensagem.
+  const isForbidden = (error?.graphQLErrors ?? []).some(
+    (graphQLError) =>
+      graphQLError.extensions?.code === 'FORBIDDEN' ||
+      graphQLError.extensions?.subCode === 'PERMISSION_DENIED',
   );
 
   return {
     reminders,
     loading,
     loadError: error ?? null,
-    toggleError,
+    isForbidden,
+    refetch,
+    failedId,
     pendingId,
     setActive,
   };

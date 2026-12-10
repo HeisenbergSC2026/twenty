@@ -9,6 +9,7 @@ import { permissionFlagMapSelector } from '@/settings/roles/states/permissionFla
 import { getDocumentationUrl } from '@/support/utils/getDocumentationUrl';
 import { useIsFeatureEnabled } from '@/workspace/hooks/useIsFeatureEnabled';
 import { CASA_SECTION_LABEL } from '@/smartcompass/constants/CasaSectionLabel';
+import { isScScheduledTasksEnabled } from '@/sc/scheduled-tasks/utils/isScScheduledTasksEnabled';
 import { useCasaSettingsMenuItems } from '@/smartcompass/hooks/useCasaSettingsMenuItems';
 import { type NavigationDrawerItemModifier } from '@/ui/navigation/navigation-drawer/types/NavigationDrawerItemModifier';
 import { type NavigationDrawerItemIndentationLevel } from '@/ui/navigation/navigation-drawer/types/NavigationDrawerItemIndentationLevel';
@@ -199,15 +200,27 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
     },
     {
       label: CASA_SECTION_LABEL,
-      items: casaSettingsMenuItems.map((settingsMenuItem) => ({
-        label: settingsMenuItem.title,
-        href: getSettingsPath(SettingsPath.CasaSection, {
-          settingsMenuItemUniversalIdentifier:
-            settingsMenuItem.universalIdentifier,
-        }),
-        Icon: getIcon(settingsMenuItem.icon),
-        isHidden: !permissionFlagMap[PermissionFlagType.APPLICATIONS],
-      })),
+      items: [
+        ...casaSettingsMenuItems.map((settingsMenuItem) => ({
+          label: settingsMenuItem.title,
+          href: getSettingsPath(SettingsPath.CasaSection, {
+            settingsMenuItemUniversalIdentifier:
+              settingsMenuItem.universalIdentifier,
+          }),
+          Icon: getIcon(settingsMenuItem.icon),
+          isHidden: !permissionFlagMap[PermissionFlagType.APPLICATIONS],
+        })),
+        // sc: "Tarefas agendadas" — atrás da flag de build; sem ela o menu fica igual ao anterior.
+        ...(isScScheduledTasksEnabled()
+          ? [
+              {
+                label: 'Tarefas agendadas',
+                path: SettingsPath.ScheduledTasks,
+                Icon: IconCalendarEvent,
+              },
+            ]
+          : []),
+      ],
     },
     {
       label: t`Other`,

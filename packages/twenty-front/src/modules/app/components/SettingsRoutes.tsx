@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { isScScheduledTasksEnabled } from '@/sc/scheduled-tasks/utils/isScScheduledTasksEnabled';
 import {
   createRoutesFromElements,
   Navigate,
@@ -294,6 +295,14 @@ const SettingsApplications = lazy(() =>
   import('~/pages/settings/applications/SettingsApplications').then(
     (module) => ({
       default: module.SettingsApplications,
+    }),
+  ),
+);
+
+const SettingsScheduledTasks = lazy(() =>
+  import('~/pages/settings/smartcompass/SettingsScheduledTasks').then(
+    (module) => ({
+      default: module.SettingsScheduledTasks,
     }),
   ),
 );
@@ -1160,6 +1169,13 @@ const createSettingsRouteElements = ({
         path={SettingsPath.CasaSection}
         element={<SettingsCasaSection />}
       />
+      {/* sc: atrás da flag de build; sem ela a URL não abre a página */}
+      {isScScheduledTasksEnabled() && (
+        <Route
+          path={SettingsPath.ScheduledTasks}
+          element={<SettingsScheduledTasks />}
+        />
+      )}
       <Route
         path={SettingsPath.ApplicationConnectionDetail}
         element={<SettingsApplicationConnectionDetail />}

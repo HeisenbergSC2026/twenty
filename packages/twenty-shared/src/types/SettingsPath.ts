@@ -68,6 +68,8 @@ export enum SettingsPath {
   AvailableApplicationDetail = 'applications/available/:availableApplicationId',
   // sc: seção "Configurações da casa" (fork SmartCompass)
   CasaSection = 'casa/:settingsMenuItemUniversalIdentifier',
+  // sc: página nativa "Tarefas agendadas"
+  ScheduledTasks = 'casa-tarefas-agendadas',
   ApplicationRegistrationDetail = 'developers/apps/:applicationRegistrationId',
   LogicFunctions = 'functions',
   NewLogicFunction = 'functions/new',

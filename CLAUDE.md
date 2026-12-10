@@ -58,3 +58,7 @@ npx nx run twenty-front:graphql:generate      # after GraphQL schema changes (--
 - **Entity file changes need a generated instance command**: `npx nx run twenty-server:database:migrate:generate --name <name> --type <fast|slow>` (slow = adds a data-backfill step).
 - A read-only Postgres MCP server is configured in `.mcp.json` for inspecting workspace data, metadata, and migration results. Writes go through the CLI commands above.
 - E2E login: click "Continue with Email" and use the prefilled credentials.
+
+## SmartCompass (fork `sc/`)
+
+- **Configurações → Tarefas agendadas** (`modules/sc/scheduled-tasks/`, flag de build `REACT_APP_SC_TAREFAS_AGENDADAS`, `true` no Dockerfile): lista os lembretes do objeto `lembrete` (Íris) e as rotinas fixas de `constants/scAgentRoutines.ts`. Desligar um lembrete o manda para a lixeira (efeito do "cancelar" da Íris) e ligar o restaura, com o papel da própria pessoa e sem atualização otimista. As rotinas dos agentes são só leitura e versionadas aqui: se um horário mudar na casa, mude a constante.

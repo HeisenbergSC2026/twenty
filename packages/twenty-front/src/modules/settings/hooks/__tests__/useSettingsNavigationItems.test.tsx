@@ -28,6 +28,11 @@ import { IconApps, IconAt } from 'twenty-ui/icon';
 import { messages } from '~/locales/generated/en';
 import { mockCurrentWorkspace } from '~/testing/mock-data/users';
 
+// sc: a flag de build usa `import.meta`, que o Jest (CommonJS) não parseia; no teste ela fica desligada.
+jest.mock('@/sc/scheduled-tasks/utils/isScScheduledTasksEnabled', () => ({
+  isScScheduledTasksEnabled: () => false,
+}));
+
 i18n.load({
   [SOURCE_LOCALE]: messages,
 });

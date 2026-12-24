@@ -37,6 +37,7 @@ jobs:
           packages/twenty-front/src/modules/sc/utils/__tests__/pickScGeneralThread.test.ts
           packages/twenty-front/src/modules/sc/scheduled-tasks/utils/__tests__
           packages/twenty-front/src/modules/sc/scheduled-tasks/hooks/__tests__
+          packages/twenty-front/src/modules/sc/conexoes-de-ia
           --config=packages/twenty-front/jest.config.mjs
 
   imagem:

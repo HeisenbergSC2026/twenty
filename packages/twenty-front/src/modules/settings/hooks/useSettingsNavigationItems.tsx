@@ -11,6 +11,8 @@ import { useIsFeatureEnabled } from '@/workspace/hooks/useIsFeatureEnabled';
 import { CASA_SECTION_LABEL } from '@/smartcompass/constants/CasaSectionLabel';
 import { isScScheduledTasksEnabled } from '@/sc/scheduled-tasks/utils/isScScheduledTasksEnabled';
 import { useCasaSettingsMenuItems } from '@/smartcompass/hooks/useCasaSettingsMenuItems';
+import { isScConexoesDeIaEnabled } from '@/sc/utils/isScConexoesDeIaEnabled';
+import { doNotTranslate } from 'twenty-shared/i18n';
 import { type NavigationDrawerItemModifier } from '@/ui/navigation/navigation-drawer/types/NavigationDrawerItemModifier';
 import { type NavigationDrawerItemIndentationLevel } from '@/ui/navigation/navigation-drawer/types/NavigationDrawerItemIndentationLevel';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
@@ -32,6 +34,7 @@ import {
   IconMail,
   IconMessage,
   IconMessageCircle,
+  IconPlug,
   IconServer,
   IconSettings2,
   IconSparkles,
@@ -189,6 +192,15 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
           path: SettingsPath.AI,
           Icon: IconSparkles,
           isHidden: !permissionFlagMap[PermissionFlagType.AI_SETTINGS],
+        },
+        // sc: Conexões de IA (spec 076)
+        {
+          label: doNotTranslate('Conexões de IA'),
+          path: SettingsPath.ConexoesDeIa,
+          Icon: IconPlug,
+          isHidden:
+            !isScConexoesDeIaEnabled() ||
+            !permissionFlagMap[PermissionFlagType.WORKSPACE],
         },
         {
           label: t`Communication`,

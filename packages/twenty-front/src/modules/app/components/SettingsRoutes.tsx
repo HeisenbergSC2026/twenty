@@ -19,6 +19,7 @@ import { SETTINGS_AI_TABS } from '@/settings/ai/constants/SettingsAiTabs';
 import { SettingsProtectedRouteWrapper } from '@/settings/components/SettingsProtectedRouteWrapper';
 import { SettingsSkeletonLoader } from '@/settings/components/SettingsSkeletonLoader';
 import { SettingPublicDomain } from '@/settings/domains/components/SettingPublicDomain';
+import { isScConexoesDeIaEnabled } from '@/sc/utils/isScConexoesDeIaEnabled';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { PermissionFlagType } from '~/generated-metadata/graphql';
@@ -311,6 +312,15 @@ const SettingsCasaSection = lazy(() =>
   import('~/pages/settings/smartcompass/SettingsCasaSection').then(
     (module) => ({
       default: module.SettingsCasaSection,
+    }),
+  ),
+);
+
+// sc: Conexões de IA (spec 076)
+const SettingsConexoesDeIa = lazy(() =>
+  import('~/pages/settings/smartcompass/SettingsConexoesDeIa').then(
+    (module) => ({
+      default: module.SettingsConexoesDeIa,
     }),
   ),
 );
@@ -1209,6 +1219,22 @@ const createSettingsRouteElements = ({
         element={<SettingsLayoutPageLayoutDetail />}
       />
     </Route>
+
+    {/* sc: Conexões de IA (spec 076), só com a flag e para quem administra o workspace */}
+    {isScConexoesDeIaEnabled() && (
+      <Route
+        element={
+          <SettingsProtectedRouteWrapper
+            settingsPermission={PermissionFlagType.WORKSPACE}
+          />
+        }
+      >
+        <Route
+          path={SettingsPath.ConexoesDeIa}
+          element={<SettingsConexoesDeIa />}
+        />
+      </Route>
+    )}
 
     <Route
       path="security"

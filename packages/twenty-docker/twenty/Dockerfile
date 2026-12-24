@@ -88,6 +88,9 @@ ENV REACT_APP_SC_CHAT_DE_CASO=$REACT_APP_SC_CHAT_DE_CASO
 # sc: página Configurações → Tarefas agendadas (lembretes da Íris e rotinas dos agentes) — flag de build.
 ARG REACT_APP_SC_TAREFAS_AGENDADAS=true
 ENV REACT_APP_SC_TAREFAS_AGENDADAS=$REACT_APP_SC_TAREFAS_AGENDADAS
+# sc: Conexões de IA (spec 076) — o serviço `assinaturas` está no ar; desligue com --build-arg ...=false.
+ARG REACT_APP_IS_SC_CONEXOES_DE_IA_ENABLED=true
+ENV REACT_APP_IS_SC_CONEXOES_DE_IA_ENABLED=$REACT_APP_IS_SC_CONEXOES_DE_IA_ENABLED
 # To skip the memory-intensive frontend build, pre-build on the host:
 #   npx nx build twenty-front
 # The check below will use packages/twenty-front/build/ if it already exists.

@@ -70,6 +70,8 @@ export enum SettingsPath {
   CasaSection = 'casa/:settingsMenuItemUniversalIdentifier',
   // sc: página nativa "Tarefas agendadas"
   ScheduledTasks = 'casa-tarefas-agendadas',
+  // sc: Conexões de IA (spec 076)
+  ConexoesDeIa = 'conexoes-de-ia',
   ApplicationRegistrationDetail = 'developers/apps/:applicationRegistrationId',
   LogicFunctions = 'functions',
   NewLogicFunction = 'functions/new',

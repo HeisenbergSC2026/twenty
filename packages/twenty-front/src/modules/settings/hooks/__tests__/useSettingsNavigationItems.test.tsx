@@ -33,6 +33,10 @@ jest.mock('@/sc/scheduled-tasks/utils/isScScheduledTasksEnabled', () => ({
   isScScheduledTasksEnabled: () => false,
 }));
 
+jest.mock('@/sc/utils/isScConexoesDeIaEnabled', () => ({
+  isScConexoesDeIaEnabled: () => false,
+}));
+
 i18n.load({
   [SOURCE_LOCALE]: messages,
 });
